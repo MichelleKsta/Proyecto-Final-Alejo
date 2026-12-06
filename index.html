@@ -2,81 +2,100 @@
 <html lang="es">
 
 <head>
-    <!-- Permite utilizar caracteres especiales como ñ y tildes -->
+    <!-- Configuración de caracteres -->
     <meta charset="UTF-8">
 
-    <!-- Permite que la página se adapte a celulares y computadores -->
+    <!-- Adaptación a celulares y computadores -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Título que aparece en la pestaña del navegador -->
-    <title>Dashboard de Clima</title>
+    <!-- Título de la página -->
+    <title>¡Dashboard del Clima!</title>
 
-    <!-- Conecta el archivo HTML con los estilos CSS -->
+    <!-- Conexión con los estilos CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <!-- Contenedor principal de la aplicación -->
-    <main>
+    <!-- Contenedor principal -->
+    <main class="dashboard">
 
-        <!-- Título principal -->
-        <h1>Dashboard de Clima</h1>
+        <!-- Encabezado -->
+        <header class="dashboard-header">
+            <p class="subtitle">CONSULTA DEL TIEMPO...</p>
+            <h1>¡Dashboard del Clima!</h1>
+            <p>Descubre las condiciones meteorológicas de cualquier ciudad.</p>
+        </header>
 
-        <!-- Formulario para buscar ciudades -->
-        <form id="searchForm">
+        <!-- Sección de búsqueda -->
+        <section class="search-section">
 
-            <!-- Campo para escribir el nombre de la ciudad -->
-            <label for="cityInput">Buscar ciudad:</label>
-            <input
-                type="text"
-                id="cityInput"
-                placeholder="Escribe una ciudad"
-            >
+            <h2>Buscar una ciudad:</h2>
 
-            <!-- Botón para realizar la búsqueda -->
-            <button type="submit" id="searchButton">
-                Buscar
-            </button>
+            <form id="searchForm">
 
-        </form>
+                <label for="cityInput">Nombre de la ciudad:</label>
 
-        <!-- Selector para elegir una ciudad encontrada -->
-        <label for="citySelect">Selecciona una ciudad:</label>
-        <select id="citySelect">
-            <option value="">Primero busca una ciudad</option>
-        </select>
+                <div class="search-controls">
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Ejemplo: Armenia..."
+                    >
 
-        <!-- Selector para cambiar la unidad de temperatura -->
-        <label for="unitSelect">Unidad de temperatura:</label>
-        <select id="unitSelect">
-            <option value="C">Celsius (°C)</option>
-            <option value="F">Fahrenheit (°F)</option>
-        </select>
+                    <button type="submit" id="searchButton">
+                        Buscar
+                    </button>
+                </div>
 
-        <!-- Espacio para mostrar mensajes de carga o errores -->
-        <div id="statusMessage"></div>
+            </form>
 
-        <!-- Espacio donde aparecerá la información del clima -->
-        <section id="weatherResult">
+            <!-- Selector de ciudades encontradas -->
+            <label for="citySelect">Selecciona una ciudad:</label>
 
-            <h2>Consulta el clima de tu ciudad</h2>
+            <select id="citySelect">
+                <option value="">Primero busca una ciudad...</option>
+            </select>
+
+            <!-- Selector de temperatura -->
+            <label for="unitSelect">Unidad de temperatura:</label>
+
+            <select id="unitSelect">
+                <option value="C">Celsius (°C)</option>
+                <option value="F">Fahrenheit (°F)</option>
+            </select>
+
+            <!-- Mensajes de la aplicación -->
+            <div id="statusMessage"></div>
 
         </section>
 
-        <!-- Sección del historial de búsquedas -->
-        <section>
+        <!-- Resultado del clima -->
+        <section class="weather-section" id="weatherResult">
 
-            <h2>Historial de búsquedas</h2>
+            <h2>Consulta el clima de tu ciudad...</h2>
+
+            <p>La información meteorológica aparecerá aquí.</p>
+
+        </section>
+
+        <!-- Historial de búsquedas -->
+        <section class="history-section">
+
+            <h2>Historial de búsquedas.</h2>
 
             <div id="historyList"></div>
 
         </section>
 
+        <!-- Pie de página -->
+        <footer class="dashboard-footer">
+            <p>Información meteorológica proporcionada por Open-Meteo.</p>
+        </footer>
+
     </main>
 
-    <!-- Conecta el archivo principal de JavaScript -->
-    <!-- type="module" permite utilizar import y export -->
+    <!-- Archivo principal de JavaScript -->
     <script type="module" src="scripts/main.js"></script>
 
 </body>

@@ -2,14 +2,19 @@
     PROYECTO: Dashboard de Clima
     ARCHIVO: renderHistory.js
 
-    Este archivo permite mostrar el historial
-    de las últimas ciudades buscadas.
+    Este archivo se encarga de mostrar las últimas
+    ciudades consultadas y permitir seleccionarlas
+    o eliminarlas del historial.
 */
 
-// Función para mostrar el historial de búsquedas
+
+// ==========================================
+// FUNCIÓN PARA MOSTRAR EL HISTORIAL
+// ==========================================
+
 export function renderHistory(history, onSelect, onRemove) {
 
-    // Buscamos el elemento donde aparecerá el historial
+    // Buscamos el contenedor del historial en el HTML
     const historyContainer = document.getElementById("historyList");
 
     // Limpiamos el contenido anterior
@@ -19,9 +24,8 @@ export function renderHistory(history, onSelect, onRemove) {
     if (history.length === 0) {
 
         // Mostramos un mensaje cuando no hay búsquedas
-        historyContainer.textContent = "Todavía no hay búsquedas.";
+        historyContainer.textContent = "Todavía no hay ciudades en el historial.";
 
-        // Terminamos la función
         return;
     }
 
@@ -31,29 +35,41 @@ export function renderHistory(history, onSelect, onRemove) {
         // Creamos un contenedor para cada ciudad
         const cityItem = document.createElement("div");
 
-        // Creamos un botón para seleccionar la ciudad
+        // Asignamos una clase para identificar cada elemento
+        cityItem.className = "history-item";
+
+        // Creamos el botón para volver a consultar la ciudad
         const selectButton = document.createElement("button");
 
-        // Mostramos el nombre de la ciudad y el país
-        selectButton.textContent = `${city.name}, ${city.country || ""}`;
+        // Asignamos una clase al botón de selección
+        selectButton.className = "history-select";
 
-        // Indicamos que al hacer clic se seleccione la ciudad
+        // Mostramos el nombre de la ciudad y su país
+        selectButton.textContent = [
+            city.name,
+            city.country
+        ].filter(Boolean).join(", ");
+
+        // Indicamos qué sucede al seleccionar la ciudad
         selectButton.addEventListener("click", () => {
             onSelect(city);
         });
 
-        // Creamos un botón para eliminar la ciudad
+        // Creamos el botón para eliminar la ciudad
         const removeButton = document.createElement("button");
+
+        // Asignamos una clase al botón de eliminación
+        removeButton.className = "history-remove";
 
         // Definimos el texto del botón
         removeButton.textContent = "Eliminar";
 
-        // Indicamos que al hacer clic se elimine la ciudad
+        // Indicamos qué sucede al eliminar la ciudad
         removeButton.addEventListener("click", () => {
             onRemove(city.id);
         });
 
-        // Agregamos los botones al contenedor de la ciudad
+        // Agregamos los botones al contenedor
         cityItem.appendChild(selectButton);
         cityItem.appendChild(removeButton);
 

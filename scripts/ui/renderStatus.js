@@ -2,11 +2,15 @@
     PROYECTO: Dashboard de Clima
     ARCHIVO: renderStatus.js
 
-    Este archivo permite mostrar mensajes
-    de carga y errores en nuestra aplicación.
+    Este archivo permite mostrar mensajes de carga,
+    información y errores en nuestra aplicación.
 */
 
-// Función para mostrar un mensaje en la página
+
+// ==========================================
+// FUNCIÓN PARA MOSTRAR MENSAJES
+// ==========================================
+
 export function renderMessage(message, type = "info") {
 
     // Buscamos el elemento donde aparecerán los mensajes
@@ -15,18 +19,21 @@ export function renderMessage(message, type = "info") {
     // Limpiamos los mensajes anteriores
     messageContainer.textContent = "";
 
-    // Mostramos el mensaje recibido
+    // Mostramos el nuevo mensaje
     messageContainer.textContent = message;
 
-    // Guardamos el tipo de mensaje como una clase CSS
+    // Asignamos una clase según el tipo de mensaje
     messageContainer.className = type;
 }
 
 
-// Función para limpiar los mensajes de la página
+// ==========================================
+// FUNCIÓN PARA LIMPIAR MENSAJES
+// ==========================================
+
 export function clearMessage() {
 
-    // Buscamos el elemento donde aparecen los mensajes
+    // Buscamos el contenedor de mensajes
     const messageContainer = document.getElementById("statusMessage");
 
     // Eliminamos el texto del mensaje

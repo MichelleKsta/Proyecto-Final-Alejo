@@ -14,79 +14,79 @@ export function getWeatherInfo(code) {
 
         // Cielo despejado
         case 0:
-            return { description: "Despejado", icon: "☀️" };
+            return { description: "Despejado...", icon: "☀️" };
 
         // Principalmente despejado
         case 1:
-            return { description: "Principalmente despejado", icon: "🌤️" };
+            return { description: "Principalmente despejado...", icon: "🌤️" };
 
         // Parcialmente nublado
         case 2:
-            return { description: "Parcialmente nublado", icon: "⛅" };
+            return { description: "Parcialmente nublado...", icon: "⛅" };
 
         // Nublado
         case 3:
-            return { description: "Nublado", icon: "☁️" };
+            return { description: "Nublado...", icon: "☁️" };
 
         // Niebla
         case 45:
         case 48:
-            return { description: "Niebla", icon: "🌫️" };
+            return { description: "Niebla...", icon: "🌫️" };
 
         // Llovizna
         case 51:
         case 53:
         case 55:
-            return { description: "Llovizna", icon: "🌦️" };
+            return { description: "Llovizna...", icon: "🌦️" };
 
         // Llovizna helada
         case 56:
         case 57:
-            return { description: "Llovizna helada", icon: "🌧️" };
+            return { description: "Llovizna helada...", icon: "🌧️" };
 
         // Lluvia
         case 61:
         case 63:
         case 65:
-            return { description: "Lluvia", icon: "🌧️" };
+            return { description: "Lluvia...", icon: "🌧️" };
 
         // Lluvia helada
         case 66:
         case 67:
-            return { description: "Lluvia helada", icon: "🌧️" };
+            return { description: "Lluvia helada...", icon: "🌧️" };
 
         // Nieve
         case 71:
         case 73:
         case 75:
-            return { description: "Nevada", icon: "❄️" };
+            return { description: "Nevada...", icon: "❄️" };
 
         // Granos de nieve
         case 77:
-            return { description: "Granos de nieve", icon: "❄️" };
+            return { description: "Granos de nieve...", icon: "❄️" };
 
         // Lluvia en forma de chaparrones
         case 80:
         case 81:
         case 82:
-            return { description: "Chaparrones", icon: "🌧️" };
+            return { description: "Chaparrones...", icon: "🌧️" };
 
         // Chaparrones de nieve
         case 85:
         case 86:
-            return { description: "Chaparrones de nieve", icon: "🌨️" };
+            return { description: "Chaparrones de nieve...", icon: "🌨️" };
 
         // Tormenta eléctrica
         case 95:
-            return { description: "Tormenta eléctrica", icon: "⛈️" };
+            return { description: "Tormenta eléctrica...", icon: "⛈️" };
 
         // Tormenta eléctrica con granizo
         case 96:
         case 99:
-            return { description: "Tormenta con granizo", icon: "⛈️" };
+            return { description: "Tormenta con granizo...", icon: "⛈️" };
 
         // Código no reconocido
         default:
-            return { description: "Estado del clima desconocido", icon: "🌡️" };
+            return { description: "Estado del clima desconocido...", icon: "🌡️" };
     }
 }
