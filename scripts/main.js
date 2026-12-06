@@ -336,4 +336,4 @@ unitSelect.addEventListener("change", () => {
 // MENSAJE DE INICIO
 // ==========================================
 
-console.log("Dashboard de Clima iniciado correctamente");
+console.log("Dashboard de Clima iniciado correctamente...");
